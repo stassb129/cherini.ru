@@ -1,0 +1,1471 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// =====================================================
+// Collection
+// =====================================================
+.filters {
+  display: grid;
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+  padding-block: 1.5rem;
+  border-block: v.$hairline;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  @include m.label;
+  @include m.focus-ring;
+
+  padding: 0.75rem 1.1rem;
+  border: v.$hairline;
+  border-radius: 999px;
+  color: v.$cream-dim;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+
+  sup {
+    margin-left: 0.35rem;
+    font-size: 0.55rem;
+    color: v.$brass;
+  }
+
+  &:hover {
+    color: v.$cream;
+    border-color: v.$brass-dim;
+  }
+}
+
+.chipActive {
+  background: v.$cream;
+  border-color: v.$cream;
+  color: v.$obsidian;
+
+  &:hover {
+    color: v.$obsidian;
+  }
+}
+
+.filterNote {
+  font-size: 0.8rem;
+  color: v.$cream-mute;
+}
+
+.grid {
+  display: grid;
+  gap: 3rem 1.5rem;
+
+  @include m.respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem 2rem;
+  }
+}
+
+.gridItem:nth-child(3n + 2) {
+  @include m.respond-to(laptop) {
+    margin-top: 4rem;
+  }
+}
+
+.gridEditorial {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+
+  @include m.respond-to(tablet) {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  @include m.respond-to(laptop) {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  blockquote {
+    font-family: v.$font-display;
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    line-height: 1.2;
+  }
+
+  cite {
+    @include m.label;
+
+    display: block;
+    margin-top: 1.5rem;
+    font-style: normal;
+    color: v.$brass;
+  }
+}
+
+.gridEditorialImg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0c0c0b;
+
+  img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.feature {
+  position: relative;
+  min-height: 90svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  @include m.on-ink;
+}
+
+.featureImg {
+  position: absolute !important;
+  inset: 0;
+}
+
+.featureShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.2) 70%),
+    linear-gradient(180deg, transparent 40%, rgba(10, 10, 10, 0.9));
+}
+
+.featureInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.8rem;
+  padding-block: 7rem 4rem;
+}
+
+.featureFoot {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+  max-width: 38rem;
+}
+
+.services {
+  display: grid;
+  gap: 1.5rem;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.service {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 2.2rem;
+  border: v.$hairline;
+  transition:
+    border-color 0.4s ease,
+    background 0.4s ease;
+
+  &:hover {
+    border-color: v.$brass-dim;
+    background: v.$brass-faint;
+  }
+}
+
+.serviceN {
+  font-family: v.$font-display;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: v.$brass;
+}
+
+// =====================================================
+// Collection showcase — text left, photo block right.
+// Soft edges on the photo itself; no inner scrollbars.
+// =====================================================
+.showcase {
+  @include m.on-black;
+
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  background: #050505;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+}
+
+.showcasePanel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.2rem;
+  order: 2;
+  padding: 1rem v.$gutter 1.4rem;
+  padding-top: 0.2rem;
+  background: #050505;
+
+  @include m.respond-to(tablet) {
+    padding-inline: v.$gutter-tablet;
+    gap: 1.4rem;
+  }
+
+  @include m.respond-to(laptop) {
+    order: 0;
+    gap: 1.6rem;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 1rem) 2.4rem 1.8rem 3.5rem;
+  }
+}
+
+.showcaseStage {
+  position: relative;
+  order: 1;
+  min-height: min(58svh, 28rem);
+  margin: calc(var(--header-h) + 0.2rem) 0 0;
+  background: transparent;
+  overflow: hidden;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  @include m.respond-to(tablet) {
+    min-height: min(62svh, 34rem);
+  }
+
+  @include m.respond-to(laptop) {
+    order: 0;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
+    margin: 0;
+  }
+}
+
+.showcaseStageLink {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.showcaseFrame {
+  position: absolute;
+  inset: 0.4rem v.$gutter;
+  opacity: 0;
+  transition: opacity 1s v.$ease-premium;
+  pointer-events: none;
+  overflow: hidden;
+
+  @include m.respond-to(laptop) {
+    inset: calc(var(--header-h) + 0.8rem) 2.6rem 1.6rem 0.6rem;
+  }
+}
+
+.showcaseFrameActive {
+  opacity: 1;
+}
+
+// Soft blurred halo — makes hard photo edges dissolve
+.showcaseImgBloom {
+  object-fit: contain;
+  object-position: center;
+  padding: 3% 4%;
+  transform: scale(1.08);
+  filter: blur(28px) brightness(0.55);
+  opacity: 0.95;
+  @include m.photo-soft-edge;
+}
+
+.showcaseImg {
+  object-fit: contain;
+  object-position: center;
+  padding: 3% 4%;
+  @include m.photo-soft-edge;
+}
+
+.showcaseEdge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #050505 0%, transparent 18%, transparent 82%, #050505 100%),
+    linear-gradient(180deg, #050505 0%, transparent 16%, transparent 84%, #050505 100%);
+}
+
+.showcaseTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.showcaseBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.showcaseCrest {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #0c0b0a;
+  padding: 5px;
+}
+
+.showcaseBrandName {
+  font-family: v.$font-display;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.showcaseBrandMeta {
+  @include m.label;
+
+  margin-top: 0.2rem;
+  color: v.$cream-mute;
+}
+
+.showcaseCount {
+  @include m.label;
+
+  color: v.$cream-dim;
+  flex-shrink: 0;
+}
+
+.showcaseCopy {
+  align-self: center;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 26rem;
+  width: 100%;
+  padding-block: 0.2rem;
+
+  @include m.respond-to(laptop) {
+    gap: 1.1rem;
+    padding-block: 0.4rem;
+  }
+}
+
+.showcaseEyebrow {
+  @include m.label;
+
+  color: v.$brass;
+}
+
+.showcaseTitle {
+  font-family: v.$font-display;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 9vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+
+  span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.38em;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: v.$brass-light;
+  }
+}
+
+.showcaseTitleLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover span {
+    color: v.$brass;
+  }
+}
+
+.showcaseLead {
+  max-width: 22rem;
+  color: v.$cream-dim;
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.showcaseCta {
+  @include m.label;
+  @include m.focus-ring;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid v.$brass;
+  color: v.$cream;
+  transition: color 0.35s ease, border-color 0.35s ease;
+
+  span {
+    transition: transform 0.35s v.$ease-premium;
+  }
+
+  &:hover {
+    color: v.$brass-light;
+    border-color: v.$brass-light;
+
+    span {
+      transform: translate(3px, -3px);
+    }
+  }
+}
+
+.showcaseNav {
+  position: absolute;
+  right: v.$gutter;
+  top: calc(var(--header-h) + 12svh);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow: visible;
+
+  @include m.respond-to(laptop) {
+    right: calc(#{v.$gutter-desktop} + 0.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 0.7rem;
+  }
+}
+
+.showcaseArrow {
+  @include m.focus-ring;
+
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid rgba(229, 222, 210, 0.28);
+  border-radius: 50%;
+  color: v.$cream;
+  font-size: 0.95rem;
+  background: rgba(5, 5, 5, 0.45);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s ease, background 0.3s ease;
+
+  @include m.respond-to(laptop) {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    border-color: v.$brass;
+    background: rgba(169, 135, 85, 0.16);
+  }
+}
+
+.showcaseFoot {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.showcaseMicro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  @include m.label;
+  color: v.$cream-mute;
+
+  i {
+    width: 1px;
+    height: 0.9rem;
+    background: rgba(229, 222, 210, 0.28);
+  }
+}
+
+.showcaseThumbs,
+.productShowThumbs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(3.6rem, 1fr);
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  @include m.respond-to(laptop) {
+    grid-auto-columns: minmax(4.4rem, 1fr);
+    gap: 0.45rem;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.showcaseThumb {
+  @include m.focus-ring;
+
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: none;
+  opacity: 0.4;
+  background: transparent;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 40%, transparent 92%);
+  mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 40%, transparent 92%);
+
+  img {
+    object-fit: contain;
+    padding: 8%;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.showcaseThumbActive {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(169, 135, 85, 0.35));
+}
+
+.showcaseProgress {
+  height: 1px;
+  background: rgba(229, 222, 210, 0.18);
+
+  span {
+    display: block;
+    height: 100%;
+    background: v.$brass;
+    transition: width 0.55s v.$ease-premium;
+  }
+}
+
+// =====================================================
+// Product page — text left, soft-edged photo right.
+// Photo sticky in viewport (full pair); page scrolls, no inner bars.
+// =====================================================
+.productShow {
+  @include m.on-black;
+
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  background: #050505;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+}
+
+.productShowPanel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.6rem;
+  order: 2;
+  padding: 1.2rem v.$gutter 1.5rem;
+  padding-top: 0.4rem;
+  background: #050505;
+
+  @include m.respond-to(tablet) {
+    padding-inline: v.$gutter-tablet;
+  }
+
+  @include m.respond-to(laptop) {
+    order: 0;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 1rem) 2.4rem 1.8rem 3.5rem;
+  }
+}
+
+.productShowStage {
+  position: relative;
+  order: 1;
+  min-height: min(58svh, 28rem);
+  margin: calc(var(--header-h) + 0.2rem) 0 0;
+  background: transparent;
+  overflow: hidden;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  @include m.respond-to(tablet) {
+    min-height: min(62svh, 34rem);
+  }
+
+  @include m.respond-to(laptop) {
+    order: 0;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
+    margin: 0;
+  }
+}
+
+.productShowFrame {
+  position: absolute;
+  inset: 0.8rem v.$gutter;
+  pointer-events: none;
+  overflow: hidden;
+
+  @include m.respond-to(laptop) {
+    inset: calc(var(--header-h) + 0.8rem) 2.6rem 1.6rem 0.6rem;
+  }
+}
+
+.productShowImgBloom {
+  object-fit: contain;
+  object-position: center;
+  padding: 3% 4%;
+  transform: scale(1.08);
+  filter: blur(28px) brightness(0.55);
+  opacity: 0.95;
+  @include m.photo-soft-edge;
+}
+
+.productShowImg {
+  animation: modelIn .55s ease both;
+  object-fit: contain;
+  object-position: center;
+  padding: 3% 4%;
+  @include m.photo-soft-edge;
+}
+
+.productShowEdge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #050505 0%, transparent 18%, transparent 82%, #050505 100%),
+    linear-gradient(180deg, #050505 0%, transparent 16%, transparent 84%, #050505 100%);
+}
+
+.productShowTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.productShowCount {
+  @include m.label;
+
+  color: v.$cream-dim;
+  flex-shrink: 0;
+}
+
+.productShowCopy {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 26rem;
+  align-self: center;
+}
+
+.productShowTitle {
+  font-family: v.$font-display;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 0.95;
+
+  span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.4em;
+    font-style: italic;
+    color: v.$brass-light;
+  }
+}
+
+.productShowLead {
+  color: v.$cream-dim;
+  line-height: 1.7;
+}
+
+.productShowNav {
+  position: absolute;
+  right: v.$gutter;
+  top: calc(var(--header-h) + 12svh);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow: visible;
+
+  @include m.respond-to(laptop) {
+    right: calc(#{v.$gutter-desktop} + 0.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 0.7rem;
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.75rem;
+  color: v.$cream-mute;
+
+  a:hover {
+    color: v.$brass-light;
+  }
+}
+
+.infoHead {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.infoTitle {
+  font-family: v.$font-display;
+  font-weight: 300;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.infoModel {
+  font-family: v.$font-display;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: v.$brass-light;
+}
+
+.infoTagline {
+  max-width: 30rem;
+  color: v.$cream-dim;
+  line-height: 1.7;
+}
+
+.variants {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.variantsLabel {
+  @include m.label;
+
+  color: v.$cream-mute;
+
+  span {
+    color: v.$cream;
+  }
+}
+
+.variantsRow {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.variant {
+  @include m.focus-ring;
+
+  position: relative;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid v.$cream-faint;
+  transition: border-color 0.3s ease;
+
+  img {
+    object-fit: cover;
+  }
+
+  &:hover {
+    border-color: v.$brass-dim;
+  }
+}
+
+.variantActive {
+  border-color: v.$brass;
+}
+
+.specs {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.specsTitle {
+  font-family: v.$font-display;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.8rem;
+  padding-block: 0.8rem;
+  border-bottom: v.$hairline;
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  dt {
+    color: v.$cream-mute;
+  }
+}
+
+.productDesc {
+  margin-top: 5rem;
+
+  p {
+    max-width: 58rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  }
+}
+
+// ----- Story -----
+.storyGrid {
+  display: grid;
+  gap: 3rem;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+.storyImg {
+  aspect-ratio: 4 / 5;
+}
+
+.storyCopy {
+  display: grid;
+  gap: 1.8rem;
+  justify-items: start;
+}
+
+.storyStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+
+  @include m.respond-to(tablet) {
+    gap: 1.5rem;
+  }
+  padding-block: 1.8rem;
+  border-block: v.$hairline-dark;
+
+  div {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  span {
+    @include m.label;
+
+    font-size: 0.58rem;
+    color: rgba(10, 10, 10, 0.55);
+  }
+}
+
+.storyStats .storyNum {
+  font-family: v.$font-display;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  color: v.$brass;
+}
+
+.related {
+  display: grid;
+  gap: 2.5rem 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @include m.respond-to(tablet) {
+    gap: 2.5rem 1.5rem;
+  }
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// =====================================================
+// Heritage
+// =====================================================
+.modelsBand {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 5rem;
+  }
+}
+
+.modelsMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+
+  img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+.modelsCopy {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.modelsLegend {
+  display: grid;
+  gap: 1.2rem;
+  padding-top: 0.5rem;
+
+  li {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  strong {
+    @include m.label;
+
+    color: v.$brass;
+  }
+
+  span {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(10, 10, 10, 0.68);
+  }
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 4rem;
+  padding-left: 1.4rem;
+
+  @include m.respond-to(laptop) {
+    padding-left: 0;
+    gap: 5.5rem;
+  }
+}
+
+.tlTrack {
+  display: none;
+
+  @include m.respond-to(laptop) {
+    display: block;
+    position: absolute;
+    left: 11.2rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1px;
+    background: v.$cream-faint;
+  }
+}
+
+.tlProgress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: v.$brass;
+  transform-origin: top;
+}
+
+.tlItem {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: 10rem 1fr 22rem;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.tlDot {
+  display: none;
+
+  @include m.respond-to(laptop) {
+    display: block;
+    position: absolute;
+    left: 10.85rem;
+    top: 0.55rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: v.$obsidian;
+    border: 1px solid v.$brass;
+    z-index: 1;
+  }
+}
+
+.tlYear {
+  font-family: v.$font-display;
+  font-size: 2rem;
+  color: v.$brass;
+  line-height: 1;
+}
+
+.tlBody {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 36rem;
+}
+
+.tlMedia {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.family {
+  display: grid;
+  gap: 2rem;
+
+  @include m.respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.familyCard {
+  display: grid;
+  gap: 1.1rem;
+
+  h3 {
+    font-family: v.$font-display;
+    font-size: 1.45rem;
+    font-weight: 400;
+  }
+
+  p {
+    @include m.label;
+
+    margin-top: 0.35rem;
+    color: v.$brass;
+  }
+
+  blockquote {
+    margin-top: 0.9rem;
+    font-family: v.$font-display;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: rgba(10, 10, 10, 0.72);
+  }
+}
+
+.familyImg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+.values {
+  display: grid;
+  gap: 1.5rem;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.value {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem;
+  border: v.$hairline;
+
+  span {
+    font-family: v.$font-display;
+    font-size: 2.4rem;
+    color: v.$brass;
+    line-height: 1;
+  }
+}
+
+// =====================================================
+// Atelier
+// =====================================================
+.atelierIntro {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 46rem;
+}
+
+.craft {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.craftRow {
+  display: grid;
+  gap: 1.4rem;
+  padding-bottom: 3.5rem;
+  border-bottom: v.$hairline-dark;
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: 8rem 1fr 28rem;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.craftMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.craftN {
+  font-family: v.$font-display;
+  font-size: 2.4rem;
+  color: v.$brass;
+  line-height: 1;
+}
+
+.craftTime {
+  @include m.label;
+
+  color: rgba(10, 10, 10, 0.45);
+}
+
+.craftCopy {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 32rem;
+}
+
+.craftMedia {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.leathers {
+  display: grid;
+  gap: 2rem;
+
+  @include m.respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.leather {
+  display: grid;
+  gap: 1rem;
+
+  h3 {
+    font-family: v.$font-display;
+    font-size: 1.5rem;
+  }
+}
+
+.leatherOrigin {
+  @include m.label;
+
+  margin: 0.4rem 0 0.7rem;
+  color: v.$brass;
+}
+
+.leatherImg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0c0c0b;
+}
+
+.atelierWide {
+  position: relative;
+  min-height: 80svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  @include m.on-ink;
+}
+
+.atelierWideImg {
+  position: absolute !important;
+  inset: 0;
+}
+
+.atelierWideShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(10, 10, 10, 0.88));
+}
+
+.atelierWideCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 6rem 4rem;
+  max-width: 46rem;
+}
+
+// =====================================================
+// Journal
+// =====================================================
+.journalGrid {
+  display: grid;
+  gap: 3rem 1.5rem;
+  margin-top: 4rem;
+
+  @include m.respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(laptop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.essayHero {
+  position: relative;
+  min-height: 88svh;
+  display: flex;
+  align-items: flex-end;
+  @include m.on-ink;
+}
+
+.essayCover {
+  position: absolute;
+  inset: 0;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.essayShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.35), rgba(10, 10, 10, 0.88));
+}
+
+.essayHead {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.4rem;
+  padding-top: calc(var(--header-h) + 4rem);
+  padding-bottom: 3.5rem;
+  max-width: 52rem;
+}
+
+.essayBody {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 44rem;
+  padding-block: 5rem;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: v.$cream-dim;
+
+  h2 {
+    margin-top: 1.5rem;
+    color: v.$cream;
+  }
+
+  blockquote {
+    font-family: v.$font-display;
+    font-style: italic;
+    font-size: 1.7rem;
+    line-height: 1.35;
+    color: v.$cream;
+    padding-left: 1.4rem;
+    border-left: 1px solid v.$brass;
+  }
+
+  cite {
+    @include m.label;
+
+    display: block;
+    margin-top: 1rem;
+    font-style: normal;
+    color: v.$brass;
+  }
+}
+
+.essayFigure {
+  margin-block: 1.5rem;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    @include m.label;
+
+    margin-top: 0.8rem;
+    color: v.$cream-mute;
+  }
+}
+
+// =====================================================
+// Next chapter
+// =====================================================
+.next {
+  position: relative;
+  display: block;
+  min-height: 56svh;
+  overflow: hidden;
+}
+
+.nextMedia {
+  position: absolute;
+  inset: 0;
+
+  img {
+    object-fit: cover;
+    transition: transform 1.8s v.$ease-premium;
+  }
+}
+
+.next:hover .nextMedia img {
+  transform: scale(1.06);
+}
+
+.nextInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  align-content: end;
+  min-height: 56svh;
+  padding-block: 4rem;
+  background: linear-gradient(180deg, transparent 20%, rgba(10, 10, 10, 0.82));
+}
+
+.nextTitle {
+  font-family: v.$font-display;
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  line-height: 0.95;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+
+  span {
+    font-size: 0.45em;
+    color: v.$brass;
+  }
+}
+
+.leathers{
+  display:flex;
+  gap:2.4vw;
+  overflow-x:auto;
+  padding-bottom:2rem;
+  scroll-snap-type:x proximity;
+  scrollbar-color:var(--c-brass) var(--c-fg-faint);
+  scrollbar-width:thin;
+}
+.leather{
+  flex:0 0 29%;
+  min-width:min(18rem,78vw);
+  scroll-snap-align:start;
+  align-content:start;
+  h3{font-size:clamp(30px,2.55vw,58px)}
+}
+.leatherImg{
+  aspect-ratio:1;
+  img{transition:transform .9s ease;transform:scale(1.2)}
+  &:hover img{transform:scale(1.45)}
+}
+.atelierWide{--c-brass:#dfbb8e;--c-brass-light:#eed2ad}
+@media(max-width:760px){
+  .leathers{gap:1.5rem}
+  .productShowStage{min-height:clamp(270px,43svh,400px);margin-top:3rem}
+  .productShowNav{top:calc(3rem + clamp(135px,21.5svh,200px));transform:translateY(-50%)}
+}
+@keyframes modelIn{from{opacity:0;transform:translateY(12px)}}
+.productShow,.productShowPanel{background:#170f0e}
+.productShowEdge{display:none}
+.productShowImg{mask-image:none;padding:1%;opacity:1}
+.productShowImgBloom{opacity:.45}
+.productShowLead{font-size:1rem;line-height:1.65}
+@media(min-width:1100px){
+ .productShowPanel{padding:4rem 2.4rem 2rem 4vw}
+ .productShowFrame{inset:4rem 5vw 4rem 1rem}
+ .productShowNav{right:3vw}
+}
+.chipActive sup{color:inherit}
+.filterNote{color:var(--c-fg-dim)}
+@media(min-width:1100px){
+  .grid:has(>.gridItem:last-child:nth-child(2)),.grid:has(>.gridItem:last-child:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));.gridItem{margin-top:0}}
+}
+@media(max-width:540px){
+  .chips{gap:6px}
+  .chip{font-size:10px;letter-spacing:.08em;padding:12px 10px}
+  .chip sup{margin-left:4px}
+}
+@media(max-width:360px){.chip sup{display:none}}
